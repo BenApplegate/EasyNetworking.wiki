@@ -151,4 +151,4 @@ packet.WriteString("Text to write");
 ```
 
 ***
-### See the [Example Program](Example-Program) to see a fully functional server and client that makes use of all these features
+### See the [Example Programs](Examples) to see a fully functional server and client that makes use of all these features
