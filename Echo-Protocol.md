@@ -1,5 +1,5 @@
 # Echo protocol
-The echo protocol simply repeats back anything it receives back to the client, in this code I also added commands to stop the server and clients. This code contains many known flaws mostly around disconnecting, but it is still a good example. I may update this code later to be less terrible.
+The echo protocol simply repeats back anything it receives back to the client, in this code I also added commands to stop the server and clients. The server needs to handle disconnecting a little better, but this is going to come in a future version.
 ***
 ## Server code
 I split the code here into many classes, they are all included below
@@ -122,7 +122,6 @@ namespace EchoProtocol
 ```
 ***
 ## Client
-Note that this client has some issues especially when disconnecting, I would recommend calling client.Disconnect() immediately after the server tells you it closes instead of after the while look like I did. This code may receive updates soon
 
 ### ClientMain.cs
 ```csharp
@@ -170,6 +169,7 @@ namespace EchoProtocolClient
                 if (message.Equals("exit"))
                 {
                     ClientSendPackets.SendDisconnectPacket();
+                    _client.Disconnect();
                     disconnectFromServer = true;
                 }
                 else
@@ -177,7 +177,6 @@ namespace EchoProtocolClient
                     ClientSendPackets.SendMessagePacket(message);
                 }
             }
-            _client.Disconnect();
         }
     }
 }
@@ -238,12 +237,14 @@ namespace EchoProtocolClient
         public static void HandleServerClose(Packet packet)
         {
             Console.WriteLine("The server has closed, press Enter to close the client");
+            ClientMain._client.Disconnect();
             ClientMain.disconnectFromServer = true;
         }
 
         public static void HandleServerFull(Packet packet)
         {
             Console.WriteLine("The server is full, press enter to close the client");
+            ClientMain._client.Disconnect();
             Console.ReadKey();
             ClientMain.disconnectFromServer = true;
         }
