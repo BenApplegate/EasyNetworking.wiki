@@ -48,12 +48,13 @@ namespace EchoProtocol
                 if (Console.ReadLine().Equals("stop"))
                 {
                     ServerSendPackets.SendServerClosing();
+                    _server.Stop();
                     Console.WriteLine("Press enter to close the server");
                     Console.ReadKey();
                     closeServer = true;
                 }
             }
-            _server.Stop();
+            
         }
     }
 }
