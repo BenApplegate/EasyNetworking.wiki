@@ -1,2 +1,2 @@
 # Example Programs
-* [Simple Echo Protocol](Examples/Echo-Protocol)
+* [Simple Echo Protocol](Echo-Protocol)
