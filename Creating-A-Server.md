@@ -37,6 +37,7 @@ public static void handlerFunction(int clientId, Packet packet){
 }
 ```
 The `packetType` parameter is an integer that is the type of packet the client sent, these are defined by the client that sent the packet. The `handlerFunction` parameter is a delegate to a function that takes an integer that represents the id of the client that sends the packet and the packet itself. We will cover Reading and Writing to and from a packet later in this tutorial.
+
 5. Start the server
 ```csharp
 public static EasyServer server
